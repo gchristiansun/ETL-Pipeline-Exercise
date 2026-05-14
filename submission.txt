@@ -1,0 +1,20 @@
+Pada tugas ini, alur ETL yang dibangun terdiri dari tiga tahap utama: extract, transform, dan load.
+
+1. Extract
+   Modul utils/extract.py melakukan scraping data dari situs https://fashion-studio.dicoding.dev.
+   Fungsi scrape_fashion mengambil halaman produk, lalu menggunakan BeautifulSoup untuk mengekstrak nama produk, harga, rating, warna, ukuran, dan gender.
+   Data hasil scraping dikumpulkan dalam list berisi dictionary untuk setiap produk.
+
+2. Transform
+   Modul utils/transform.py mengubah list dictionary menjadi pandas DataFrame dengan transform_to_DataFrame.
+   Fungsi transform_data membersihkan dan menormalisasi data, termasuk menghapus nilai kosong, mengonversi harga ke numerik, dan memastikan struktur data konsisten.
+
+3. Load
+   Modul utils/load.py menyediakan penyimpanan ke beberapa tujuan.
+   store_to_flat_csv menyimpan data ke file CSV di folder csv/.
+   store_to_postgree menyimpan data ke database PostgreSQL melalui SQLAlchemy.
+   store_to_google_sheets mengirimkan data ke Google Sheets menggunakan kredensial service account.
+
+Keseluruhan alur dijalankan dari main.py, yang memanggil fungsi extract, kemudian transform, dan terakhir melakukan load.
+
+Pengujian unit dilakukan dengan pytest di folder tests/, dan pytest-cov digunakan untuk menghitung coverage modul utils.
